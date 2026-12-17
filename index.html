@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sylabek</title>
+<meta name="claude:search" content="Sylabek to prosta aplikacja do nauki czytania po polsku dla dzieci. Dziecko czyta sylaby i słowa podzielone na kolorowe sylaby, dopasowuje słowa do obrazków i układa słowa z sylab. Duże litery, jasne kolory, przyciski do odsłuchania.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="home" class="logo" aria-label="Menu główne">Sy<span>la</span>bek</button>
+  <div class="tools">
+    <span id="stars" class="stars" title="Zdobyte gwiazdki">★ 0</span>
+    <button id="caseBtn" class="pill" aria-pressed="false" title="Wielkie / małe litery">Aa</button>
+    <button id="soundBtn" class="pill" aria-pressed="true" title="Dźwięk">🔊</button>
+  </div>
+</header>
+<main id="app"></main>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
