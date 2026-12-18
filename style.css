@@ -31,10 +31,10 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:8px 0 4px}
 .hint{color:var(--soft);margin:0 0 20px}
 
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
-.tile{background:var(--card);border-radius:24px;padding:22px 18px;text-align:left;box-shadow:var(--shadow);display:grid;gap:6px;transition:transform .1s}
+.tile{container-type:inline-size;background:var(--card);border-radius:24px;padding:22px 18px;text-align:left;box-shadow:var(--shadow);display:grid;gap:6px;transition:transform .1s}
 .tile:active{transform:translateY(4px)}
 .tile b{font-size:28px}
-.tile .big{font-size:52px;line-height:1;font-weight:700}
+.tile .big{font-size:min(52px,19cqi);line-height:1;font-weight:700;white-space:nowrap}
 .tile small{color:var(--soft);font-size:16px}
 .t1 .big{color:var(--s1)}.t2 .big{color:var(--s2)}.t3 .big{color:var(--ok)}.t4 .big{color:#f4a300}
 
