@@ -89,3 +89,13 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:8px 0 4px}
 
 @media(max-width:520px){.choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pool button{min-width:84px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.lvlbar{display:flex;gap:10px;align-items:center;margin:0 0 12px}
+.lvname{flex:0 1 auto;font-size:22px}
+.lvname small{color:var(--soft);font-size:16px}
+.chip:disabled{opacity:.35;cursor:default}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:0 0 18px;padding:14px;background:var(--card);border-radius:20px;box-shadow:var(--shadow)}
+.lvgrid[hidden]{display:none}
+.lvgrid button{height:48px;border-radius:12px;background:var(--bg);font-weight:700;font-size:18px}
+.lvgrid button.done{background:var(--ok);color:#fff}
+.lvgrid button.on{outline:4px solid var(--s2);outline-offset:-4px}

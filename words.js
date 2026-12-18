@@ -1,30 +1,58 @@
-// Słowa podzielone na sylaby, z obrazkiem (emoji).
-// Poziom 1: krótkie słowa z otwartych sylab (ma-ma, ko-za).
-// Poziom 2: sylaby zamknięte i słowa jednosylabowe (kot, ba-nan).
-// Poziom 3: dłuższe słowa (3 i więcej sylab).
-window.SLOWA = {
-  1: [
-    ["ma-ma", "👩"], ["ta-ta", "👨"], ["lo-dy", "🍦"], ["ko-za", "🐐"],
-    ["ry-ba", "🐟"], ["so-wa", "🦉"], ["ża-ba", "🐸"], ["ku-ra", "🐔"],
-    ["zu-pa", "🍲"], ["no-ga", "🦵"], ["rę-ka", "✋"], ["o-ko", "👁️"],
-    ["u-cho", "👂"], ["ki-wi", "🥝"], ["ka-wa", "☕"], ["dy-nia", "🎃"],
-    ["ko-ło", "⭕"], ["wa-ga", "⚖️"], ["lu-pa", "🔍"], ["nu-ty", "🎶"]
-  ],
-  2: [
-    ["kot", "🐱"], ["dom", "🏠"], ["lis", "🦊"], ["ser", "🧀"],
-    ["nos", "👃"], ["sok", "🧃"], ["lew", "🦁"], ["pies", "🐶"],
-    ["ba-lon", "🎈"], ["ba-nan", "🍌"], ["ro-wer", "🚲"], ["mo-tyl", "🦋"],
-    ["ze-bra", "🦓"], ["ar-buz", "🍉"], ["za-mek", "🏰"], ["au-to", "🚗"],
-    ["pił-ka", "⚽"], ["kacz-ka", "🦆"], ["mał-pa", "🐒"], ["kro-wa", "🐄"],
-    ["ty-grys", "🐯"], ["mle-ko", "🥛"], ["słoń", "🐘"], ["czap-ka", "🧢"]
-  ],
-  3: [
-    ["pa-pu-ga", "🦜"], ["ko-ro-na", "👑"], ["ra-kie-ta", "🚀"], ["sa-mo-lot", "✈️"],
-    ["cy-try-na", "🍋"], ["po-mi-dor", "🍅"], ["ce-bu-la", "🧅"], ["pa-ra-sol", "☂️"],
-    ["lo-ko-mo-ty-wa", "🚂"], ["wi-no-gro-na", "🍇"], ["tru-skaw-ka", "🍓"], ["mar-chew-ka", "🥕"],
-    ["pin-gwin", "🐧"], ["śli-mak", "🐌"], ["bie-dron-ka", "🐞"], ["wie-lo-ryb", "🐳"]
-  ]
-};
+// Słowa podzielone na sylaby, z obrazkiem (emoji), w 50 poziomach
+// od najłatwiejszych (krótkie, otwarte sylaby) do najtrudniejszych
+// (długie słowa, dwuznaki, zbitki spółgłosek). Format: "sy-la-by obrazek".
+window.POZIOMY = [
+  /*  1 */ ["la-ma 🦙", "lo-dy 🍦", "lu-pa 🔍", "ma-ma 👩", "nu-ty 🎶"],
+  /*  2 */ ["ry-ba 🐟", "ta-ta 👨", "ba-lon 🎈", "ba-nan 🍌", "ba-ran 🐏"],
+  /*  3 */ ["me-dal 🏅", "mo-tor 🏍️", "mo-tyl 🦋", "ro-bot 🤖", "but 👞"],
+  /*  4 */ ["dom 🏠", "fa-la 🌊", "ku-ra 🐔", "lis 🦊", "na-miot ⛺", "no-ga 🦵"],
+  /*  5 */ ["nos 👃", "ser 🧀", "so-wa 🦉", "zu-pa 🍲", "go-ryl 🦍"],
+  /*  6 */ ["ho-mar 🦞", "ko-mar 🦟", "o-ko 👁️", "pies 🐕", "re-kin 🦈"],
+  /*  7 */ ["ro-gal 🥐", "ro-wer 🚲", "ża-ba 🐸", "bę-ben 🥁", "jo-jo 🪀"],
+  /*  8 */ ["ka-wa ☕", "ki-wi 🥝", "ko-za 🐐", "kot 🐈", "lew 🦁", "nar-ty 🎿"],
+  /*  9 */ ["pal-ma 🌴", "pan-da 🐼", "paw 🦚", "sok 🧃", "sto-pa 🦶"],
+  /* 10 */ ["wa-ga ⚖️", "gó-ra ⛰️", "ki-lof ⛏️", "ko-gut 🐓", "ko-kos 🥥"],
+  /* 11 */ ["li-zak 🍭", "miś 🧸", "ryż 🍚", "rę-ka ✋", "u-sta 👄"],
+  /* 12 */ ["za-mek 🏰", "ze-gar ⏰", "au-to 🚗", "list ✉️", "man-go 🥭", "miód 🍯"],
+  /* 13 */ ["mle-ko 🥛", "ró-ża 🌹", "san-ki 🛷", "ser-ce ❤️", "tort 🎂"],
+  /* 14 */ ["wan-na 🛁", "wy-dra 🦦", "wys-pa 🏝️", "ze-bra 🦓", "bor-suk 🦡"],
+  /* 15 */ ["del-fin 🐬", "jeż 🦔", "koń 🐎", "ma-sło 🧈", "mag-nes 🧲"],
+  /* 16 */ ["mał-pa 🐒", "myd-ło 🧼", "pre-cel 🥨", "sta-tek 🚢", "ty-grys 🐅", "wam-pir 🧛"],
+  /* 17 */ ["zie-mia 🌍", "ząb 🦷", "ar-buz 🍉", "in-dyk 🦃", "krab 🦀"],
+  /* 18 */ ["kro-wa 🐄", "o-gień 🔥", "pa-jąk 🕷️", "piz-za 🍕", "smok 🐉"],
+  /* 19 */ ["sy-re-na 🧜‍♀️", "go-łąb 🕊️", "kak-tus 🌵", "kan-gur 🦘", "ko-a-la 🐨"],
+  /* 20 */ ["lam-part 🐆", "mysz 🐁", "ow-ca 🐑", "pa-ra-sol ☂️", "pił-ka ⚽", "ple-cak 🎒"],
+  /* 21 */ ["po-mi-dor 🍅", "sa-mo-lot ✈️", "tu-li-pan 🌷", "wul-kan 🌋", "a-na-nas 🍍"],
+  /* 22 */ ["bab-cia 👵", "bał-wan ⛄", "bro-kuł 🥦", "ce-bu-la 🧅", "cyrk 🎪"],
+  /* 23 */ ["gi-ta-ra 🎸", "jaj-ko 🥚", "ję-zyk 👅", "ko-me-ta ☄️", "ko-ro-na 👑"],
+  /* 24 */ ["le-karz 👨‍⚕️", "mło-tek 🔨", "pa-pu-ga 🦜", "pin-gwin 🐧", "pis-klę 🐤", "pu-char 🏆"],
+  /* 25 */ ["sza-lik 🧣", "u-cho 👂", "wilk 🐺", "wąż 🐍", "śli-mak 🐌"],
+  /* 26 */ ["duch 👻", "gąb-ka 🧽", "pre-zent 🎁", "ra-kie-ta 🚀", "stra-żak 👨‍🚒"],
+  /* 27 */ ["te-le-fon 📱", "trak-tor 🚜", "bo-czek 🥓", "cho-mik 🐹", "fryt-ki 🍟", "jabł-ko 🍎"],
+  /* 28 */ ["kred-ka 🖍️", "kró-lik 🐇", "liść 🍁", "o-rzeł 🦅", "po-ciąg 🚆"],
+  /* 29 */ ["skor-pion 🦂", "spod-nie 👖", "szpi-tal 🏥", "słoń 🐘", "tę-cza 🌈"],
+  /* 30 */ ["wie-lo-ryb 🐳", "świe-ca 🕯️", "chmu-ra ☁️", "ciast-ko 🍪", "drze-wo 🌳"],
+  /* 31 */ ["fla-ming 🦩", "klaun 🤡", "mózg 🧠", "tram-waj 🚋", "trąb-ka 🎺", "świ-nia 🐖"],
+  /* 32 */ ["ży-ra-fa 🦒", "cy-try-na 🍋", "dzia-dek 👴", "her-ba-ta 🍵", "kość 🦴"],
+  /* 33 */ ["la-ta-wiec 🪁", "le-ni-wiec 🦥", "to-reb-ka 👜", "au-to-bus 🚌", "chleb 🍞"],
+  /* 34 */ ["czap-ka 🧢", "grzyb 🍄", "gwiaz-da ⭐", "kom-pu-ter 💻", "mrów-ka 🐜"],
+  /* 35 */ ["sie-kie-ra 🪓", "skunks 🦨", "wiel-błąd 🐫", "ła-będź 🦢", "łóż-ko 🛏️", "cu-kie-rek 🍬"],
+  /* 36 */ ["czos-nek 🧄", "di-no-zaur 🦕", "dzwo-nek 🔔", "ka-nap-ka 🥪", "ka-ret-ka 🚑"],
+  /* 37 */ ["li-nij-ka 📏", "szko-ła 🏫", "słoń-ce ☀️", "ba-giet-ka 🥖", "kacz-ka 🦆"],
+  /* 38 */ ["klucz 🔑", "kro-ko-dyl 🐊", "mi-kro-fon 🎤", "o-gó-rek 🥒", "sa-łat-ka 🥗"],
+  /* 39 */ ["su-kien-ka 👗", "ziem-niak 🥔", "żółw 🐢", "fon-tan-na ⛲", "ka-pe-lusz 🎩", "kot-wi-ca ⚓"],
+  /* 40 */ ["prysz-nic 🚿", "wróż-ka 🧚", "bie-dron-ka 🐞", "grusz-ka 🍐", "hi-po-po-tam 🦛"],
+  /* 41 */ ["koś-ciół ⛪", "księ-życ 🌙", "ku-charz 👨‍🍳", "o-ku-la-ry 👓", "ka-ru-ze-la 🎠"],
+  /* 42 */ ["krze-sło 🪑", "nie-to-perz 🦇", "o-łó-wek ✏️", "skrzyp-ce 🎻", "a-wo-ka-do 🥑"],
+  /* 43 */ ["ba-kła-żan 🍆", "ham-bur-ger 🍔", "po-li-cjant 👮", "te-le-wi-zor 📺", "cho-in-ka 🎄", "deszcz 🌧️"],
+  /* 44 */ ["kre-wet-ka 🦐", "książ-ka 📖", "no-so-ro-żec 🦏", "szczur 🐀", "ża-rów-ka 💡"],
+  /* 45 */ ["ko-szul-ka 👕", "wie-wiór-ka 🐿️", "pszczo-ła 🐝", "skar-pet-ki 🧦", "wi-no-gro-na 🍇"],
+  /* 46 */ ["he-li-kop-ter 🚁", "na-leś-ni-ki 🥞", "tak-sów-ka 🚕", "hu-laj-no-ga 🛴", "no-życz-ki ✂️"],
+  /* 47 */ ["pier-ścio-nek 💍", "spa-do-chron 🪂", "tru-skaw-ka 🍓", "as-tro-nau-ta 👨‍🚀", "cze-ko-la-da 🍫", "ku-ku-ry-dza 🌽"],
+  /* 48 */ ["jed-no-ro-żec 🦄", "lo-ko-mo-ty-wa 🚂", "niedź-wiedź 🐻", "śnie-żyn-ka ❄️", "żag-lów-ka ⛵"],
+  /* 49 */ ["mar-chew-ka 🥕", "cza-ro-dziej 🧙", "oś-mior-ni-ca 🐙", "sło-necz-nik 🌻", "brzo-skwi-nia 🍑"],
+  /* 50 */ ["po-ma-rań-cza 🍊", "błys-ka-wi-ca ⚡", "ka-ła-mar-ni-ca 🦑", "jasz-czur-ka 🦎", "rę-ka-wicz-ki 🧤", "księż-nicz-ka 👸"]
+];
 
 // Spółgłoski do ćwiczenia sylab (kolejność mniej więcej od najłatwiejszych).
 window.SPOLGLOSKI = ["M", "T", "L", "P", "B", "D", "K", "S", "W", "Z", "R", "N", "G", "J", "C", "F", "H", "Ł", "Ż", "SZ", "CZ"];
