@@ -40,6 +40,35 @@
   }
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
+  // ---------- Słowo: najpierw w całości, potem płynnie dzielone na sylaby ----------
+  const WHOLE_MS = 3000;
+  let splitTimer = null;
+  // Dobiera wielkość liter tak, by słowo (już podzielone) zawsze mieściło się w jednej linii.
+  function fit(el) {
+    if (!el || !el.isConnected) return;
+    const kids = el.children; if (!kids.length) return;
+    const wasSplit = el.classList.contains("split");
+    el.classList.add("measure", "split");
+    el.style.removeProperty("--fs");
+    const max = parseFloat(getComputedStyle(el).fontSize);
+    const room = el.clientWidth;
+    const width = () => kids[kids.length - 1].getBoundingClientRect().right - kids[0].getBoundingClientRect().left;
+    let fs = max;
+    for (let i = 0; i < 4 && width() > room; i++) { fs = Math.floor(fs * room / width() * 0.98); el.style.setProperty("--fs", fs + "px"); }
+    if (!wasSplit) el.classList.remove("split");
+    void el.offsetWidth; el.classList.remove("measure");
+  }
+  function splitNow(el) { clearTimeout(splitTimer); el.classList.remove("whole"); el.classList.add("split"); }
+  function showWord(el) {
+    fit(el);
+    clearTimeout(splitTimer);
+    el.classList.add("whole");
+    splitTimer = setTimeout(() => el.isConnected && splitNow(el), WHOLE_MS);
+  }
+  const refit = () => document.querySelectorAll(".syls").forEach(fit);
+  addEventListener("resize", refit);
+  if (document.fonts) document.fonts.ready.then(refit);
+
   // ---------- Gwiazdki i przyciski w nagłówku ----------
   const starsEl = $("#stars"), caseBtn = $("#caseBtn"), soundBtn = $("#soundBtn");
   function addStar() { state.stars++; store.set("stars", state.stars); paintHeader(); }
@@ -108,7 +137,7 @@
       <p class="hint">Przeczytaj sylaby, a potem całe słowo. Dotknij obrazka, żeby sprawdzić.</p>
       ${levelChips()}
       <div class="stage">
-        <div class="syls">${w.parts.map(p => `<button class="syl" data-p="${esc(p)}">${esc(fmt(p))}</button>`).join("")}</div>
+        <div class="syls whole">${w.parts.map(p => `<button class="syl" data-p="${esc(p)}">${esc(fmt(p))}</button>`).join("")}</div>
         <button class="pic hidden" id="pic" aria-label="Pokaż obrazek">${w.pic}</button>
         <div class="btns">
           <button class="btn alt" id="prev">◀</button>
@@ -118,12 +147,14 @@
         <span class="progress">${wordIdx + 1} / ${list.length}</span>
       </div>`;
     bindLevels(() => { wordIdx = 0; viewSlowa(); });
-    const sylEls = [...app.querySelectorAll(".syl")];
-    sylEls.forEach(s => s.onclick = async () => { s.classList.add("lit"); await say(s.dataset.p); s.classList.remove("lit"); });
+    const sylBox = $(".syls"), sylEls = [...app.querySelectorAll(".syl")];
+    showWord(sylBox);
+    sylEls.forEach(s => s.onclick = async () => { splitNow(sylBox); s.classList.add("lit"); await say(s.dataset.p); s.classList.remove("lit"); });
     $("#pic").onclick = e => { e.currentTarget.classList.remove("hidden"); say(w.word, 0.9); };
     $("#prev").onclick = () => { wordIdx--; viewSlowa(); };
     $("#next").onclick = () => { wordIdx++; viewSlowa(); };
     $("#read").onclick = async () => {
+      splitNow(sylBox);
       for (const s of sylEls) { if (!s.isConnected) return; s.classList.add("lit"); await say(s.dataset.p); s.classList.remove("lit"); await wait(150); }
       sylEls.forEach(s => s.classList.add("lit")); await say(w.word, 0.9); sylEls.forEach(s => s.classList.remove("lit"));
     };
@@ -139,11 +170,12 @@
       <p class="hint">Przeczytaj słowo i dotknij pasującego obrazka.</p>
       ${levelChips()}
       <div class="stage">
-        <div class="syls">${target.parts.map(p => `<span class="syl">${esc(fmt(p))}</span>`).join('<span class="sep">·</span>')}</div>
+        <div class="syls whole">${target.parts.map(p => `<span class="syl">${esc(fmt(p))}</span>`).join("")}</div>
         <div class="choices">${opts.map(o => `<button data-w="${esc(o.word)}" aria-label="obrazek">${o.pic}</button>`).join("")}</div>
         <p class="msg" id="msg" aria-live="polite"></p>
       </div>`;
     bindLevels(viewObrazki);
+    showWord($(".syls"));
     const msg = $("#msg");
     let done = false;
     app.querySelectorAll(".choices button").forEach(b => b.onclick = async () => {
@@ -200,6 +232,7 @@
   const views = { sylaby: viewSylaby, slowa: viewSlowa, obrazki: viewObrazki, ukladanka: viewUkladanka };
   function render() {
     if (synth) synth.cancel();
+    clearTimeout(splitTimer);
     (views[location.hash.slice(1)] || viewMenu)();
     window.scrollTo(0, 0);
   }
